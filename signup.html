@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>InsightHub - Sign Up</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+    background: linear-gradient(135deg, #f3e8ff, #ffffff);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.signup-container {
+    max-width: 1100px;
+    margin: 60px auto;
+    background: white;
+    padding: 50px;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(124, 58, 237, 0.15);
+}
+
+h2 {
+    font-weight: 700;
+    margin-bottom: 40px;
+    text-align: center;
+    color: #7c3aed;
+}
+
+.form-control, .form-select {
+    border-radius: 14px;
+    padding: 12px 16px;
+}
+
+.form-control:focus, .form-select:focus {
+    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2);
+    border-color: #a855f7;
+}
+
+.goal-section {
+    margin-top: 30px;
+}
+
+.signup-btn {
+    margin-top: 35px;
+    padding: 12px;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #a855f7, #7c3aed);
+    border: none;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.signup-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(124, 58, 237, 0.3);
+}
+
+.login-link {
+    margin-top: 20px;
+    text-align: center;
+}
+
+textarea {
+    border-radius: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="signup-container">
+
+<h2>Create Your InsightHub Account</h2>
+
+<div class="row g-4">
+
+<div class="col-md-6">
+    <input type="text" id="fullName" class="form-control" placeholder="Full Name">
+</div>
+
+<div class="col-md-6">
+    <input type="text" id="careerInterest" class="form-control" placeholder="Career Interest / Aspiration (e.g. Software Developer)">
+</div>
+
+<div class="col-md-6">
+    <input type="email" id="email" class="form-control" placeholder="Email Address">
+</div>
+
+<div class="col-md-6">
+    <select id="fieldOfStudy" class="form-select">
+        <option value="">Select Field of Study</option>
+        <option>Computer Science</option>
+        <option>Information Technology</option>
+        <option>Mechanical Engineering</option>
+        <option>Civil Engineering</option>
+        <option>Electrical Engineering</option>
+        <option>Electronics & Communication</option>
+        <option>Artificial Intelligence</option>
+        <option>Data Science</option>
+        <option>Business Administration (BBA)</option>
+        <option>MBA</option>
+        <option>Commerce</option>
+        <option>Economics</option>
+        <option>Medicine (MBBS)</option>
+        <option>Pharmacy</option>
+        <option>Law</option>
+        <option>Arts & Humanities</option>
+        <option>Science (Physics / Chemistry / Maths)</option>
+        <option>CA / CS</option>
+        <option>Other</option>
+    </select>
+</div>
+
+<div class="col-md-6">
+    <input type="password" id="password" class="form-control" placeholder="Create Password">
+</div>
+
+<div class="col-md-6">
+    <select id="educationLevel" class="form-select">
+        <option value="">Select Education Level</option>
+        <option>School (10th)</option>
+        <option>Higher Secondary (12th)</option>
+        <option>Undergraduate (UG)</option>
+        <option>Postgraduate (PG)</option>
+        <option>M.Phil</option>
+        <option>PhD</option>
+        <option>Diploma</option>
+        <option>ITI</option>
+    </select>
+</div>
+
+<div class="col-12">
+    <textarea id="bio" class="form-control" rows="4" placeholder="Short Bio"></textarea>
+</div>
+
+<div class="col-12 goal-section">
+<h6 class="mb-3">Primary Goal on InsightHub</h6>
+
+<div class="form-check form-check-inline">
+<input class="form-check-input" type="checkbox" value="Build Presence">
+<label class="form-check-label">Build Professional Presence</label>
+</div>
+
+<div class="form-check form-check-inline">
+<input class="form-check-input" type="checkbox" value="Publish Articles">
+<label class="form-check-label">Publish Articles</label>
+</div>
+
+<div class="form-check form-check-inline">
+<input class="form-check-input" type="checkbox" value="Share Projects">
+<label class="form-check-label">Share Projects</label>
+</div>
+
+<div class="form-check form-check-inline">
+<input class="form-check-input" type="checkbox" value="Network Globally">
+<label class="form-check-label">Network Globally</label>
+</div>
+
+</div>
+
+<div class="col-12">
+<button class="btn signup-btn w-100 text-white" onclick="registerUser()">Create Account</button>
+</div>
+
+<div class="col-12 login-link">
+Already have an account?
+<a href="login.html">Login</a>
+</div>
+
+</div>
+</div>
+
+<script>
+function registerUser() {
+
+var name = document.getElementById("fullName").value;
+var email = document.getElementById("email").value;
+var password = document.getElementById("password").value;
+var education = document.getElementById("educationLevel").value;
+var field = document.getElementById("fieldOfStudy").value;
+var career = document.getElementById("careerInterest").value;
+var bio = document.getElementById("bio").value;
+
+var goals = [];
+document.querySelectorAll(".form-check-input:checked").forEach(function(checkbox){
+    goals.push(checkbox.value);
+});
+
+if(name === "" || email === "" || password === "" || education === "" || field === "") {
+    alert("Please fill all required fields.");
+    return;
+}
+
+var user = {
+    name: name,
+    email: email,
+    password: password,
+    education: education,
+    field: field,
+    career: career,
+    bio: bio,
+    goals: goals
+};
+
+localStorage.setItem("insightUser", JSON.stringify(user));
+
+alert("Registration successful! Please login.");
+window.location.href = "login.html";
+}
+</script>
+</body>
+</html>

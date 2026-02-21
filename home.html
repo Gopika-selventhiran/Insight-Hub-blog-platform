@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>InsightHub - Home</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+
+        body {
+            background: linear-gradient(180deg, #f9fafb 0%, #f3f4f6 100%);
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: white !important;
+            padding: 18px 60px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 22px;
+            color: #7c3aed !important;
+        }
+
+        .search-bar {
+            width: 420px;
+            border-radius: 30px;
+            padding: 8px 18px;
+        }
+
+        /* MAIN SECTION */
+
+        .main-feed {
+            padding: 60px 80px;
+        }
+
+        /* POST CARD */
+
+        .post-card {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+            margin-bottom: 35px;
+            transition: 0.25s ease;
+        }
+
+        .post-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 25px 60px rgba(124, 58, 237, 0.15);
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .avatar {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #a855f7, #7c3aed);
+            border-radius: 50%;
+        }
+
+        .post-title {
+            font-weight: 600;
+            margin-top: 15px;
+            margin-bottom: 15px;
+        }
+
+        .post-thumbnail {
+            margin-bottom: 15px;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .post-thumbnail img,
+        .post-thumbnail video {
+            width: 100%;
+            border-radius: 16px;
+            transition: 0.3s ease;
+        }
+
+        .post-thumbnail img:hover {
+            transform: scale(1.02);
+        }
+
+        .post-content {
+            margin-top: 15px;
+            font-size: 15px;
+            line-height: 1.7;
+            color: #374151;
+        }
+
+        .post-actions {
+            display: flex;
+            gap: 25px;
+            margin-top: 18px;
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .post-actions span {
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .post-actions span:hover {
+            color: #7c3aed;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar-card {
+            background: white;
+            padding: 28px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+            margin-bottom: 35px;
+        }
+
+        .sidebar-card h6 {
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .tag {
+            background: #f3f4f6;
+            padding: 8px 14px;
+            border-radius: 14px;
+            display: inline-block;
+            margin: 6px 6px 6px 0;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .tag:hover {
+            background: #ede9fe;
+            color: #7c3aed;
+        }
+
+        @media (max-width: 992px) {
+            .main-feed {
+                padding: 40px 20px;
+            }
+            .search-bar {
+                width: 100%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+
+        <a class="navbar-brand" href="home.html">InsightHub</a>
+
+        <input type="text" class="form-control search-bar mx-auto" placeholder="Search insights...">
+
+        <div>
+            <a href="profile.html" class="me-3 text-dark text-decoration-none">Profile</a>
+            <a href="login.html" class="text-danger text-decoration-none">Logout</a>
+        </div>
+
+    </div>
+</nav>
+<!-- MAIN FEED -->
+
+<div class="container-fluid main-feed">
+    <div class="row justify-content-center">
+
+        <!-- CENTER CONTENT -->
+        <div class="col-lg-7">
+
+            <!-- ARTICLE POST -->
+            <div class="post-card">
+                <div class="post-header">
+                    <div class="avatar"></div>
+                    <div>
+                        <h6>Aditi Sharma</h6>
+                        <small>2h ago • Article</small>
+                    </div>
+                </div>
+
+                <h5 class="post-title">
+                    5 Key Lessons From My Investment Banking Internship
+                </h5>
+
+                <div class="post-thumbnail">
+                    <img src="https://via.placeholder.com/900x400">
+                </div>
+
+                <p class="post-content">
+                    Recently completed my summer internship in investment banking.
+                    Here are 5 major takeaways about client pitching and presentation skills...
+                </p>
+
+                <div class="post-actions">
+                    <span>👍 245</span>
+                    <span>💬 38</span>
+                    <span>👁 1.2K Views</span>
+                    <span>🔖 Save</span>
+                </div>
+            </div>
+
+            <!-- VIDEO POST -->
+            <div class="post-card">
+                <div class="post-header">
+                    <div class="avatar"></div>
+                    <div>
+                        <h6>Rahul Mehta</h6>
+                        <small>5h ago • Video</small>
+                    </div>
+                </div>
+
+                <h5 class="post-title">
+                    Understanding Ethical AI in 10 Minutes
+                </h5>
+
+                <div class="post-thumbnail">
+                    <video controls>
+                        <source src="sample.mp4" type="video/mp4">
+                    </video>
+                </div>
+
+                <p class="post-content">
+                    A short breakdown of how ethical AI frameworks work and why they matter.
+                </p>
+
+                <div class="post-actions">
+                    <span>👍 180</span>
+                    <span>💬 22</span>
+                    <span>👁 950 Views</span>
+                    <span>🔖 Save</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- SIDEBAR -->
+        <div class="col-lg-3">
+
+            <div class="sidebar-card">
+                <h6>🔥 Trending Topics</h6>
+                <div class="tag">#AI</div>
+                <div class="tag">#StartupLife</div>
+                <div class="tag">#Research</div>
+                <div class="tag">#MBAJourney</div>
+            </div>
+
+            <div class="sidebar-card">
+                <h6>⭐ Suggested Writers</h6>
+                <p>Arjun Patel</p>
+                <p>Sophia Lee</p>
+                <p>Maria Gomez</p>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+<script>
+function confirmLogout() {
+    if(confirm("Are you sure you want to logout?")) {
+        window.location.href = "login.html";
+    }
+}
+</script>
+</body>
+</html>
